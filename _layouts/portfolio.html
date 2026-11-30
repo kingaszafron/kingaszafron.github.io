@@ -3,18 +3,44 @@ layout: page
 ---
 {% assign cv = site.data.cv %}
 {% assign n_talks = cv.talks_first_author.size | plus: cv.talks_coauthor.size %}
-<div id="achievements">
+<div id="portfolio" class="band-page">
   <section class="bg"></section>
   <h1 class="title">{{ page.title }}</h1>
 
+  <!-- Research profile -->
+  <p class="lead">{{ cv.research_profile }}</p>
+
   <!-- Jump links to each group -->
   <ul class="jump">
+    <li><a class="btn-round" href="#projects">Research projects <span class="count">{{ cv.projects.size }}</span></a></li>
     <li><a class="btn-round" href="#publications">Publications <span class="count">{{ cv.publications.size }}</span></a></li>
     <li><a class="btn-round" href="#presentations">Conference presentations <span class="count">{{ n_talks }}</span></a></li>
+    <li><a class="btn-round" href="#education">Education</a></li>
     <li><a class="btn-round" href="#scholarships">Scholarships <span class="count">{{ cv.scholarships.size }}</span></a></li>
     <li><a class="btn-round" href="#service">Academic service <span class="count">{{ cv.service.size }}</span></a></li>
     <li><a class="btn-round" href="#skills">Skills</a></li>
   </ul>
+
+  <!-- Research projects -->
+  <section class="group" id="projects">
+    <p class="section-title">Research projects</p>
+    <p class="intro">
+      Since {{ cv.lab.years | split: "–" | first }} I have been a research assistant at the
+      <a href="{{ cv.lab.url }}">{{ cv.lab.name }}</a>, Jagiellonian University
+      (lab leads: {{ cv.lab.leads }}), where I work on these funded projects:
+    </p>
+    <div class="entries">
+      {% for p in cv.projects %}
+      <div class="entry">
+        <p class="meta">{{ p.years }} · {{ p.role }}</p>
+        <p class="title">{{ p.title }}</p>
+        {% if p.subtitle %}<p class="translation">{{ p.subtitle }}</p>{% endif %}
+        <p class="detail">{{ p.description }}</p>
+        <p class="small">{{ p.funding }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
 
   <!-- Publications -->
   <section class="group" id="publications">
@@ -58,6 +84,21 @@ layout: page
       </div>
       {% endfor %}
     </div>
+  </section>
+
+  <!-- Education -->
+  <section class="group" id="education">
+    <p class="section-title">Education</p>
+    <ul class="timeline">
+      {% for e in cv.education %}
+      <li>
+        <p class="date">{{ e.years }}</p>
+        <p class="what">{{ e.degree }}</p>
+        <p class="where">{{ e.school }}</p>
+        {% if e.note %}<p class="note">{{ e.note }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
   </section>
 
   <!-- Scholarships -->

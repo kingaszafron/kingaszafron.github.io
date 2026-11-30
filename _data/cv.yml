@@ -1,26 +1,21 @@
 # ---------------------------------------------------------------------------
-# Everything shown on the home page and the Achievements page lives here.
-# Add a new talk, publication, etc. to the right list below and both pages
-# (including the counters on the home page) update automatically.
+# Everything shown on the Academic portfolio page lives here.
+# Add a new talk, publication, etc. to the right list below and the page
+# (including the counters in the jump links) update automatically.
 # HTML is allowed inside the text, e.g. <b>Szafron, K.</b> or <em>title</em>.
 # ---------------------------------------------------------------------------
 
 research_profile: >-
   Cognitive science graduate (BA, Jagiellonian University, 2026), currently
-  a Master's student in cognitive science. My research concerns numerical
-  cognition: spatial-numerical associations (the SNARC effect), their
-  stability across bodily and temporal contexts, and long-term memory for
-  numerical information within Fuzzy-Trace Theory. I have worked across the
-  full research cycle, from study design and pre-registration through VR data
-  collection to Bayesian analysis and presentation at international
-  conferences.
-
-# Short one-liners on the four "Achievements" cards on the home page
-cards:
-  publications: "<em>Applied Cognitive Psychology</em> (in press)"
-  presentations: "Talks and posters in Padua, Sheffield, Bressanone, Toruń and more"
-  scholarships: "Minister of Science and Higher Education · JU Rector's Scholarship"
-  service: "Krakow Seminar on Mathematical Cognition, WISK retreat, student association"
+  a Master's student in cognitive science. My research concerns
+  <a href="https://en.wikipedia.org/wiki/Numerical_cognition">numerical cognition</a>:
+  spatial-numerical associations (the <a href="https://en.wikipedia.org/wiki/SNARC_effect">SNARC effect</a>),
+  their stability across bodily and temporal contexts, and long-term memory for
+  numerical information within <a href="https://en.wikipedia.org/wiki/Fuzzy-trace_theory">Fuzzy-Trace Theory</a>.
+  I have worked across the full research cycle, from study design and
+  <a href="https://en.wikipedia.org/wiki/Preregistration_(science)">pre-registration</a>
+  through VR data collection to <a href="https://en.wikipedia.org/wiki/Bayesian_statistics">Bayesian analysis</a>
+  and presentation at international conferences.
 
 lab:
   name: "Mathematical Cognition and Learning Lab"

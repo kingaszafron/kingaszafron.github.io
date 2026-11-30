@@ -1,95 +1,69 @@
+// Soft link with a dotted underline (Wikipedia links in the bio and the research profile)
+%soft-link {
+    border-bottom: 1px dotted rgba($theme-color, 0.6);
+    transition: color 150ms ease-in-out;
+    &:hover {
+        color: $theme-color;
+        border-bottom-style: solid;
+    }
+}
+
+// Home page: photo, bio and contact icons, centred
 #home {
-    // Profile is shown on every screen size (on small screens it sits above the content)
-    #aside{
-        display:block;
-    }
-    #header-content, .bg{
-        display:none;
-        @media (max-width: 991px) {
-           display: block;
-        }
-    }
-    // Navigation (About / Achievements) is always visible
     header {
-        @media (min-width: 992px) {
-            margin-bottom: 10px;
-        }
-    }
-    #header-content{
-        @extend %page-padding;
         margin-bottom: 30px;
-        color: #fff;
     }
-    .bg{
-        content: "";
-        position: absolute;
-        z-index: -1;
-        width: 100%;
-        top: 105px;
-        left:0%;
-        height: 95px;
-        background-color: $theme-dark;
+    #hero {
+        @extend %page-padding;
+        text-align: center;
     }
-
-    // Main column next to the profile
-    #main {
-        padding: 30px 2% 0 4%;
-        @media (max-width: 991px) {
-            padding: 10px 10% 0!important;
+    #profile {
+        max-width: 640px;
+        margin: 0 auto;
+        .img-wrap {
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            width: 240px;
+            height: 240px;
+            margin: 10px 0 25px;
+            border-radius: 15px;
+            background-color: #ddd;
+            @media (max-width: 576px) {
+                width: 200px;
+                height: 200px;
+            }
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
         }
-        @media (max-width: 576px) {
-            padding: 10px 15px 0!important;
+        // Profile image cover (as in the theme)
+        .img-wrap::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.03);
         }
-    }
-    .home-section {
-        margin-bottom: 55px;
-    }
-    .lead {
-        font-size: 1rem;
-        line-height: 1.7em;
-    }
-    .intro {
-        font-size: 0.95rem;
-        margin-bottom: 10px;
-    }
-
-    // Achievement cards
-    .achv-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-gap: 15px;
-        margin-bottom: 25px;
-        @media (max-width: 576px) {
-            grid-template-columns: 1fr;
+        .img-wrap:hover::before {
+            background: rgba($theme-color, 0.1);
         }
-    }
-    a.achv-card {
-        display: block;
-        padding: 18px 22px;
-        border-radius: 15px;
-        background-color: rgba(0,0,0,0.04);
-        transition: background-color 200ms ease-in-out;
-        p { margin: 0; }
-        .count {
-            color: $theme-color;
-            font-size: 2.2rem;
+        .username {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
             font-weight: 700;
-            line-height: 1.2em;
-        }
-        .label {
-            font-size: 0.85rem;
-            font-weight: 700;
+            letter-spacing: 0.03rem;
             text-transform: uppercase;
-            letter-spacing: 0.02rem;
         }
-        .meta, .meta em {
-            margin-top: 4px;
-            color: $text-gray;
-            font-size: 0.8rem;
-        }
-        &:hover {
-            background-color: $theme-dark;
-            .count, .label, .meta, .meta em { color: #fff; }
+        .description {
+            font-size: 1.05rem;
+            line-height: 1.7em;
+            a { @extend %soft-link; }
         }
     }
 }

@@ -1,20 +1,16 @@
+{% assign url = page.url %}
 <header>
   <nav>
     <ul>
-      {% if page.url == "/" or page.url == "/index.html" %}
-      <li class="current">About</li>
-      {% else %}
       <a href="{{ '/' | relative_url }}">
-        <li class="btn-nav">About</li>
+        <li class="btn-nav{% if url == '/' or url == '/index.html' %} current{% endif %}">About</li>
       </a>
-      {% endif %}
-      {% if page.url contains "/achievements" %}
-      <li class="current">Achievements</li>
-      {% else %}
-      <a href="{{ '/achievements/' | relative_url }}">
-        <li class="btn-nav">Achievements</li>
+      <a href="{{ '/portfolio/' | relative_url }}">
+        <li class="btn-nav{% if url contains '/portfolio' %} current{% endif %}">Academic portfolio</li>
       </a>
-      {% endif %}
+      <a href="{{ '/miscellanea/' | relative_url }}">
+        <li class="btn-nav{% if url contains '/miscellanea' %} current{% endif %}">Miscellanea</li>
+      </a>
     </ul>
   </nav>
 </header>

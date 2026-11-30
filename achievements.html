@@ -1,5 +1,19 @@
 ---
-layout: achievements
-title: Achievements
 permalink: /achievements/
 ---
+{% comment %}The old "Achievements" page moved to /portfolio/. This keeps old links working.{% endcomment %}
+{% assign target = '/portfolio/' | relative_url %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Academic portfolio – {{ site.theme_settings.title }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ '/portfolio/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ target }}">
+  <script>location.replace("{{ target }}" + location.hash);</script>
+</head>
+<body>
+  <p>This page has moved to <a href="{{ target }}">Academic portfolio</a>.</p>
+</body>
+</html>

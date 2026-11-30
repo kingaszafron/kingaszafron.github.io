@@ -1,10 +1,34 @@
-// Shared pieces for the home page and the Achievements page.
-// They reuse the Grape theme look: dark-green headings, grey rounded bars
-// that turn red on hover, the red timeline and the rounded grey buttons.
+// Shared pieces for the Academic portfolio, Miscellanea and poem pages.
+// They reuse the Grape theme look: dark-green headings and title band, grey
+// rounded bars that turn red on hover, the red timeline and rounded grey buttons.
 
 html { scroll-behavior: smooth; }
 
-#home, #achievements {
+// Pages with the dark-green title band (Academic portfolio, Miscellanea)
+.band-page {
+    @extend %page-padding;
+    .bg {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 100%;
+        top: 105px;
+        left: 0%;
+        height: 95px;
+        background-color: $theme-dark;
+    }
+    h1.title {
+        color: #fff;
+    }
+    .lead {
+        margin-top: 70px;
+        font-size: 1rem;
+        line-height: 1.7em;
+        a { @extend %soft-link; }
+    }
+}
+
+.band-page, #piece {
     .intro a, .detail a {
         color: $theme-dark;
         font-weight: 600;
@@ -31,7 +55,7 @@ html { scroll-behavior: smooth; }
         color: rgba(0,0,0,0.7);
         font-weight: 600;
         transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
-        i { margin-left: 6px; font-size: 0.85rem; }
+        i { margin: 0 6px; font-size: 0.85rem; }
         &:hover {
             background-color: $theme-dark;
             color: #fff;
@@ -129,24 +153,10 @@ html { scroll-behavior: smooth; }
     }
 }
 
-// Achievements page
-#achievements {
-    @extend %page-padding;
-    .bg {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        width: 100%;
-        top: 105px;
-        left: 0%;
-        height: 95px;
-        background-color: $theme-dark;
-    }
-    h1.title {
-        color: #fff;
-    }
+// Academic portfolio page
+#portfolio {
     ul.jump {
-        margin: 70px 0 10px;
+        margin: 25px 0 10px;
         list-style-type: none;
         li {
             display: inline-block;
@@ -166,6 +176,10 @@ html { scroll-behavior: smooth; }
     }
     .group {
         padding-top: 40px;
+    }
+    .intro {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
     }
     .subgroup-title {
         margin-top: 15px;
@@ -193,10 +207,15 @@ html { scroll-behavior: smooth; }
     }
 }
 
+// Keep all icon circles on one line
+#icons i {
+    vertical-align: top;
+}
+
 // ORCID badge in the icon row (Font Awesome 5.9 has no ORCID icon)
 #icons i.orcid {
     display: inline-block;
-    font-family: 'Spoqa Han Sans', sans-serif;
+    font-family: 'Source Sans 3', sans-serif;
     font-style: normal;
     font-weight: 700;
     font-size: 0.95rem;

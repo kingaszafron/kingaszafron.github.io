@@ -1,13 +1,13 @@
-<!-- User Profile -->
+<!-- User Profile (home page) -->
 <div id="profile">
   {% assign profile = site.theme_settings.profile %}
   <div class="img-wrap">
     <img src="{{ site.baseurl }}/{{ profile.image }}" alt="{{ profile.username }}">
   </div>
-  <p class="username">{{ profile.username }}</p>
+  <h1 class="username">{{ profile.username }}</h1>
   <p class="description">{{ profile.description }}</p>
 
-  <!-- Social icons from Font Awesome -->
+  <!-- Contact icons -->
   <ul id="icons">
     {% include icons.html %}
   </ul>

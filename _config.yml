@@ -4,21 +4,34 @@ url: "https://kingaszafron.github.io"
 
 # Theme Settings
 theme_settings:
-  title: "eudajmonia"
+  title: "Kinga Szafron"
   favicon: "assets/favicon.ico"
 
-  # Profile Settings
+  # Profile Settings (home page)
   profile:
     image: "assets/img/smile.png"
     username: "Kinga Szafron"
-    description: "Hi! I'm Kinga, a Cognitive Science student at Jagiellonian University in Kraków and a researcher at the Mathematical Cognition and Learning Lab. My research interests include mathematical cognition, the SNARC effect, mathematical expertise, and long-term memory in individuals with dyscalculia. I'm endlessly curious and enjoy taking my time to understand things before forming an opinion. I also love etymology, reading, tutoring mathematics. If you asked me what I'd like to do in life, unfortunately my answer would probably be: everything."
+    # HTML links are allowed here, e.g. <a href="https://en.wikipedia.org/wiki/Etymology">etymology</a>
+    description: >-
+      Hi! I'm Kinga, a <a href="https://en.wikipedia.org/wiki/Cognitive_science">Cognitive Science</a>
+      student at <a href="https://en.wikipedia.org/wiki/Jagiellonian_University">Jagiellonian University</a>
+      in <a href="https://en.wikipedia.org/wiki/Krak%C3%B3w">Kraków</a> and a researcher at the
+      <a href="https://mcll.uj.edu.pl">Mathematical Cognition and Learning Lab</a>.
+      My research interests include <a href="https://en.wikipedia.org/wiki/Numerical_cognition">mathematical cognition</a>,
+      the <a href="https://en.wikipedia.org/wiki/SNARC_effect">SNARC effect</a>, mathematical expertise,
+      and <a href="https://en.wikipedia.org/wiki/Long-term_memory">long-term memory</a> in individuals with
+      <a href="https://en.wikipedia.org/wiki/Dyscalculia">dyscalculia</a>. I'm endlessly curious and enjoy
+      taking my time to understand things before forming an opinion. I also love
+      <a href="https://en.wikipedia.org/wiki/Etymology">etymology</a>, reading, tutoring mathematics.
+      If you asked me what I'd like to do in life, unfortunately my answer would probably be: everything.
 
-  # Icons
+  # Icons (shown on the home page in this order: emails, ORCID, GitHub, LinkedIn)
   icons:
     email: "kinga.szafron5@gmail.com"
-    linkedin: "https://www.linkedin.com/in/kingaszafron/"
-    github: "kingaszafron"
+    university_email: "kinga.szafron@student.uj.edu.pl"
     orcid: "0009-0000-5161-7981"
+    github: "kingaszafron"
+    linkedin: "https://www.linkedin.com/in/kingaszafron/"
     gitlab:
     bitbucket:
     google_plus:
@@ -27,8 +40,18 @@ theme_settings:
     facebook:
     instagram:
 
-  # Disqus
-  disqus_shortname: 
+# Miscellanea (poems and other creative things): every file in _miscellanea/ becomes its own page
+collections:
+  miscellanea:
+    output: true
+    permalink: /miscellanea/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "miscellanea"
+    values:
+      layout: "piece"
 
 # Build Settings
 sass:
