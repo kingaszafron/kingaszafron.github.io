@@ -12,7 +12,7 @@ research_profile: >-
   spatial-numerical associations (the <a href="https://en.wikipedia.org/wiki/SNARC_effect">SNARC effect</a>),
   their stability across bodily and temporal contexts, and long-term memory for
   numerical information within <a href="https://en.wikipedia.org/wiki/Fuzzy-trace_theory">Fuzzy-Trace Theory</a>.
-  I have worked across the full research cycle, from study design and
+  Within my Master's studies in MISH I also work on social data analysis. I have worked across the full research cycle, from study design and
   <a href="https://en.wikipedia.org/wiki/Preregistration_(science)">pre-registration</a>
   through VR data collection to <a href="https://en.wikipedia.org/wiki/Bayesian_statistics">Bayesian analysis</a>
   and presentation at international conferences.
@@ -48,8 +48,8 @@ projects:
 education:
   - years: "2026–present"
     degree: "Master's programme in Cognitive Science"
-    school: "Jagiellonian University, Kraków"
-    note: "Thesis (in progress) on numerical memory within Fuzzy-Trace Theory."
+    school: "MISH – Interfaculty Individual Studies in the Humanities, Jagiellonian University, Kraków"
+    note: "Tutor: <a href='https://socjologia.uj.edu.pl/en_GB/maciej-koniewski'>Dr Maciej Koniewski</a>; social data analysis. Thesis (in progress) on numerical memory within Fuzzy-Trace Theory."
 
   - years: "2023–2026"
     degree: "BA in Cognitive Science"
@@ -130,6 +130,12 @@ talks_coauthor:
     venue: "9th Annual Conference of the Mathematical Cognition and Learning Society, Padua, Italy"
     authors: "Obidziński, M., Bażela, N., <b>Szafron, K.</b>, & Hohol, M."
 
+employment:
+  - date: "01/2023–2026"
+    role: "Self-employed"
+    title: "Mathematics tutor"
+    note: "Taught mathematics to children and older students at all levels, including preparation for the extended-level <i>matura</i> (Polish secondary-school leaving exam)."
+
 scholarships:
   - date: "2025/26"
     title: "Minister of Science and Higher Education Scholarship"
@@ -166,6 +172,13 @@ service:
     where: "KNSK UJ"
     note: "Six meetings in which the disciplines that make up cognitive science, from philosophy to linguistics, “collide” with cognitive science itself."
 
+  - date: "2025"
+    role: "Organiser and website administrator"
+    title: "Copernicus Festival 2025"
+    url: "https://copernicusfestival.com/en/"
+    where: "Kraków"
+    note: "Organised the Inventio strand of the festival programme and administered the festival website."
+
 skills:
   - label: "Methods"
     value: "Behavioural experiment design (incl. VR), pre-registration, participant recruitment and coordination of data collection, data analysis (incl. Bayesian), multinomial processing tree (MPT) modelling"
@@ -173,3 +186,28 @@ skills:
     value: "R, Python, PsychoPy, OpenSesame, LaTeX"
   - label: "Languages"
     value: "Polish (native), English (C1, Cambridge C1 Advanced)"
+
+volunteering:
+  - date: "ongoing"
+    role: "Volunteer maths tutor"
+    title: "POW św. Gertrudy (POW-G), Kraków"
+    where: "Socialisation-type care and education facility for children, run within the Administrative Centre"
+    note: "Helping children who live in the facility with learning mathematics."
+
+  - date: "2026"
+    role: "Volunteer, camp educational staff"
+    title: "Almukantarat science camps"
+    url: "https://almukantarat.pl/"
+    note: "Member of the educational staff at the camp for younger participants: ran classes on trigonometry and looked after the participants' wellbeing. Together with Rafał Górski, supervised a science project carried out by the camp participants."
+    link: "https://kielcio.github.io/almu-music/"
+    link_label: "See the participants' project"
+
+  - date: "2024–2025"
+    role: "Volunteer"
+    title: "National Museum in Kraków"
+    note: "Assistant to blind visitors, accompanying them on guided tours of the exhibitions."
+
+  - date: "spring 2023 – winter 2024"
+    role: "Volunteer streetworker"
+    title: "MOPS Kraków (Municipal Social Welfare Centre)"
+    note: "Streetworking: support for people experiencing homelessness."

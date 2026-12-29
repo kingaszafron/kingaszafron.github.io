@@ -5,11 +5,12 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !document.body || !document.body.animate) return;
 
-  var colors = ['#c8102e', '#003d34', '#d99a00'];
+  var colors = ['#2b2b2b', '#6b645a', '#2f4b7c']; // atrament, szary, akcent
   var lastTime = 0, lastX = -100, lastY = -100, live = 0;
 
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType && e.pointerType !== 'mouse') return; // no sparkles on touch screens
+    if (e.target && e.target.closest && e.target.closest('.pw-stage')) return; // the tiling has its own ink trail
     var now = Date.now();
     var moved = Math.abs(e.clientX - lastX) + Math.abs(e.clientY - lastY);
     if (now - lastTime < 45 || moved < 14 || live > 40) return;

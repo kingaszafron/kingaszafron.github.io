@@ -15,10 +15,10 @@ html { scroll-behavior: smooth; }
         top: 105px;
         left: 0%;
         height: 95px;
-        background-color: $theme-dark;
+        background-color: $akcent;
     }
     h1.title {
-        color: #fff;
+        color: $papier-jasny;
     }
     .lead {
         margin-top: 70px;
@@ -29,15 +29,15 @@ html { scroll-behavior: smooth; }
 }
 
 .band-page, #piece {
-    .intro a, .detail a {
-        color: $theme-dark;
+    .intro a, .detail a, .title a, .note a {
+        color: $akcent;
         font-weight: 600;
-        &:hover { color: $theme-color; }
+        &:hover { color: $akcent-hover; }
     }
 
     .section-title {
         margin-bottom: 15px;
-        color: $theme-dark;
+        color: $atrament;
         font-size: 25px;
         font-weight: 600;
         text-transform: uppercase;
@@ -51,14 +51,16 @@ html { scroll-behavior: smooth; }
         display: inline-block;
         padding: 10px 30px;
         border-radius: 15px;
-        background-color: rgba(0,0,0,0.07);
-        color: rgba(0,0,0,0.7);
+        border: 1px solid $papier-ciemny;
+        background-color: $papier-jasny;
+        color: $atrament;
         font-weight: 600;
-        transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
+        transition: background-color 200ms ease-in-out, color 200ms ease-in-out, border-color 200ms ease-in-out;
         i { margin: 0 6px; font-size: 0.85rem; }
         &:hover {
-            background-color: $theme-dark;
-            color: #fff;
+            border-color: $akcent;
+            background-color: $akcent;
+            color: $papier-jasny;
         }
     }
 
@@ -69,14 +71,14 @@ html { scroll-behavior: smooth; }
             position: relative;
             margin: 22px 0;
             p { margin: 2px 0; }
-            b, em { font-size: inherit; }
-            b { color: rgba(0,0,0,0.75); }
+            b, em, i, a { font-size: inherit; }
+            b { color: $atrament; }
             .meta {
                 color: $text-gray;
                 font-size: 0.85rem;
             }
             .title {
-                color: rgba(0,0,0,0.75);
+                color: $atrament;
                 font-weight: 600;
                 transition: color 200ms ease-in-out;
             }
@@ -101,7 +103,7 @@ html { scroll-behavior: smooth; }
             left: -30px;
             width: 8px;
             height: 100%;
-            background-color: rgba(0,0,0,0.1);
+            background-color: $papier-ciemny;
             border-radius: 8px;
             transition: background-color 200ms ease-in-out;
         }
@@ -122,8 +124,9 @@ html { scroll-behavior: smooth; }
             position: relative;
             padding: 12px 0 12px 30px;
             p { margin: 2px 0; }
+            b, em, i, a { font-size: inherit; }
             .date {
-                color: rgba(0,0,0,0.5);
+                color: $szary;
                 font-size: 0.75rem;
                 font-weight: 600;
             }
@@ -172,7 +175,7 @@ html { scroll-behavior: smooth; }
             font-size: 0.7rem;
             vertical-align: super;
         }
-        a.btn-round:hover .count { color: #fff; }
+        a.btn-round:hover .count { color: $papier-jasny; }
     }
     .group {
         padding-top: 40px;

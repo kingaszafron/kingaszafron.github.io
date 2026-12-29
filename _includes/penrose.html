@@ -1,0 +1,30 @@
+{% comment %}
+  Interactive Penrose tiling (P3) for the Miscellanea page.
+  Every piece in _miscellanea/ gets its own blue tile. The tile is chosen by the
+  piece's order (oldest first), or set it yourself in the piece's front matter:
+  tile: [0.3, 0.5]   # x and y as fractions of the tiling's width and height
+{% endcomment %}
+{% assign pieces = site.miscellanea | sort: "date" %}
+<div class="pw" id="penrose-widget">
+  <div class="pw-stage">
+    <canvas role="img" aria-label="Interactive Penrose tiling made of rhombs{% if pieces.size > 0 %}; some tiles are links to poems and texts{% endif %}"></canvas>
+    <div class="pw-tip" hidden></div>
+  </div>
+  <div class="pw-bar">
+    <div class="pw-steps">
+      <button class="pw-btn" type="button" data-d="-1" aria-label="Fewer subdivisions">−</button>
+      <span>subdivision step: <b class="pw-k">6</b></span>
+      <button class="pw-btn" type="button" data-d="1" aria-label="More subdivisions">+</button>
+    </div>
+    <div class="pw-stats">
+      thick: <b class="pw-n1">0</b> · thin: <b class="pw-n0">0</b> ·
+      thick / thin = <b class="pw-r">–</b> <span class="pw-phi">(φ = 1.618034…)</span>
+    </div>
+  </div>
+</div>
+<script>
+  window.MISC_ITEMS = [{% for w in pieces %}
+    { "title": {{ w.title | jsonify }}, "url": {{ w.url | relative_url | jsonify }}, "kind": {{ w.kind | default: "" | jsonify }}, "tile": {{ w.tile | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ];
+</script>
+<script src="{{ '/assets/js/penrose.js' | relative_url }}" defer></script>

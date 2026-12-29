@@ -1,9 +1,10 @@
 // Soft link with a dotted underline (Wikipedia links in the bio and the research profile)
 %soft-link {
-    border-bottom: 1px dotted rgba($theme-color, 0.6);
+    color: $akcent;
+    border-bottom: 1px dotted rgba($akcent, 0.6);
     transition: color 150ms ease-in-out;
     &:hover {
-        color: $theme-color;
+        color: $akcent-hover;
         border-bottom-style: solid;
     }
 }
@@ -28,7 +29,7 @@
             height: 240px;
             margin: 10px 0 25px;
             border-radius: 15px;
-            background-color: #ddd;
+            background-color: $papier-ciemny;
             @media (max-width: 576px) {
                 width: 200px;
                 height: 200px;
@@ -55,7 +56,10 @@
         }
         .username {
             margin-bottom: 15px;
-            font-size: 1.4rem;
+            font-size: 2rem;
+            @media (max-width: 576px) {
+                font-size: 1.7rem;
+            }
             font-weight: 700;
             letter-spacing: 0.03rem;
             text-transform: uppercase;

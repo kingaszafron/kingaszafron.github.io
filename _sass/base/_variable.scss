@@ -1,9 +1,19 @@
-$theme-color : #c8102e;
-$theme-bright : #f7f5e6;
-$theme-dark : #003d34;
-$theme-dark2 : #003d34;
-$text : rgba(0,0,0,0.8);
-$text-gray : rgba(0,0,0,0.54);
+// Paper & ink palette
+$papier:        #f2ede4;
+$papier-jasny:  #faf7f1;
+$papier-ciemny: #d9d0c1;
+$atrament:      #2b2b2b;
+$szary:         #6b645a;
+$akcent:        #2f4b7c;
+$akcent-hover:  #1f3458;
+
+// Names used by the Grape theme stylesheets, mapped onto the palette
+$theme-color : $akcent;
+$theme-bright : $papier-jasny;
+$theme-dark : $akcent;
+$theme-dark2 : $akcent-hover;
+$text : $atrament;
+$text-gray : $szary;
 
 %page-padding {
     padding : 0px 15%!important;

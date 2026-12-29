@@ -3,29 +3,11 @@ layout: page
 title: Miscellanea
 permalink: /miscellanea/
 ---
-{% assign items = site.miscellanea | sort: "date" | reverse %}
 <div id="miscellanea" class="band-page">
   <section class="bg"></section>
   <h1 class="title">{{ page.title }}</h1>
 
-  <p class="lead">Poems and other little things I make in between.</p>
-
-  {% if items.size > 0 %}
-  <div class="entries">
-    {% for w in items %}
-    {% assign first_line = w.content | strip_html | strip | newline_to_br | split: "<br />" | first | strip %}
-    <a class="entry-link" href="{{ w.url | relative_url }}">
-      <div class="entry">
-        <p class="meta">{{ w.date | date: "%B %-d, %Y" }}</p>
-        <p class="title">{{ w.title }}</p>
-        {% if first_line != "" %}<p class="translation">{{ first_line }}…</p>{% endif %}
-      </div>
-    </a>
-    {% endfor %}
-  </div>
-  {% else %}
-  <p class="empty">Nothing here yet – the first poems are on their way.</p>
-  {% endif %}
+  {% include penrose.html %}
 </div>
 
 {% include footer.html %}

@@ -1,15 +1,7 @@
-// Miscellanea list
+// Miscellanea page
 #miscellanea {
-    a.entry-link {
-        display: block;
-    }
-    .entries {
-        margin-top: 30px;
-    }
-    .empty {
-        margin-top: 30px;
-        color: $text-gray;
-        font-style: italic;
+    .pw {
+        margin-top: 70px;
     }
 }
 
@@ -32,18 +24,47 @@
             font-size: 0.85rem;
         }
     }
+    // Texts and articles
     .piece-body {
-        max-width: 560px;
+        max-width: 680px;
         margin: 0 auto 50px;
-        // Every Enter in the poem file is a new line, an empty line is a new stanza
+        p, li {
+            margin: 0 0 1.1em;
+            font-size: 1.05rem;
+            line-height: 1.75em;
+        }
+        h2, h3, h4 {
+            margin: 1.6em 0 0.6em;
+        }
+        a {
+            color: $akcent;
+            border-bottom: 1px dotted rgba($akcent, 0.6);
+            &:hover { color: $akcent-hover; }
+        }
+        em, strong, b, i, a {
+            font-size: inherit;
+        }
+        hr {
+            width: 80px;
+            margin: 2.2em auto;
+            border: 0;
+            border-top: 1px solid $papier-ciemny;
+        }
+        blockquote {
+            margin: 1.2em 0;
+            padding: 4px 20px;
+            border-left: 4px solid $papier-ciemny;
+            color: $szary;
+        }
+    }
+    // Poems: every Enter in the file is a new line, an empty line is a new stanza
+    .piece-body.poem {
+        max-width: 560px;
         p {
             margin: 0 0 1.4em;
             font-size: 1.1rem;
             line-height: 1.8em;
             white-space: pre-line;
-        }
-        em, strong, b, i, a {
-            font-size: inherit;
         }
     }
     .back {

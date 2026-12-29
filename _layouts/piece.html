@@ -8,7 +8,7 @@ layout: page
     <p class="meta">{{ page.date | date: "%B %-d, %Y" }}</p>
   </section>
 
-  <section class="piece-body"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
+  <section class="piece-body{% if page.kind == 'poem' %} poem{% endif %}"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
     {{ content }}
   </section>
 
