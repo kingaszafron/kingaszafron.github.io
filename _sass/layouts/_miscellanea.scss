@@ -1,10 +1,3 @@
-// Miscellanea page
-#miscellanea {
-    .pw {
-        margin-top: 70px;
-    }
-}
-
 // A single poem (or other piece)
 #piece {
     @extend %page-padding;

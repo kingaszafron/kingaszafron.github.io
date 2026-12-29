@@ -6,8 +6,8 @@ permalink: /miscellanea/
 <div id="miscellanea" class="band-page">
   <section class="bg"></section>
   <h1 class="title">{{ page.title }}</h1>
-
-  {% include penrose.html %}
 </div>
+{% comment %} outside #miscellanea, so the tiling can use the full width of the page {% endcomment %}
+{% include penrose.html %}
 
 {% include footer.html %}

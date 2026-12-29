@@ -10,17 +10,6 @@
     <canvas role="img" aria-label="Interactive Penrose tiling made of rhombs{% if pieces.size > 0 %}; some tiles are links to poems and texts{% endif %}"></canvas>
     <div class="pw-tip" hidden></div>
   </div>
-  <div class="pw-bar">
-    <div class="pw-steps">
-      <button class="pw-btn" type="button" data-d="-1" aria-label="Fewer subdivisions">−</button>
-      <span>subdivision step: <b class="pw-k">6</b></span>
-      <button class="pw-btn" type="button" data-d="1" aria-label="More subdivisions">+</button>
-    </div>
-    <div class="pw-stats">
-      thick: <b class="pw-n1">0</b> · thin: <b class="pw-n0">0</b> ·
-      thick / thin = <b class="pw-r">–</b> <span class="pw-phi">(φ = 1.618034…)</span>
-    </div>
-  </div>
 </div>
 <script>
   window.MISC_ITEMS = [{% for w in pieces %}

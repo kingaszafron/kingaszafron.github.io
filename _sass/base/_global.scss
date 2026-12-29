@@ -4,6 +4,8 @@
 	box-sizing: border-box;
 }
 html, body{height:100%;}
+// 100vw elements (the Penrose tiling) must not add a horizontal scrollbar where scrollbars take up space
+html{overflow-x:hidden;}
 body{-webkit-tap-highlight-color:rgba(0,0,0,0)}
 
 html, body, div, span, applet, object, iframe,

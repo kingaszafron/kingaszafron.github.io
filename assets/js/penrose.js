@@ -8,9 +8,6 @@
   var cv = stage.querySelector('canvas');
   var tip = stage.querySelector('.pw-tip');
   var ctx = cv.getContext('2d');
-  var elK = root.querySelector('.pw-k'), elN1 = root.querySelector('.pw-n1'),
-      elN0 = root.querySelector('.pw-n0'), elR = root.querySelector('.pw-r');
-  var btns = root.querySelectorAll('.pw-btn');
   var items = window.MISC_ITEMS || [];
 
   var PHI = (1 + Math.sqrt(5)) / 2;
@@ -20,7 +17,8 @@
   var LINK = [[106, 129, 170], [47, 75, 124]];       // [thin, thick] – blue tiles with a piece
   var LINK_HOVER = [31, 52, 88];
   var KIND = { poem: 'poem', article: 'text', essay: 'essay' };
-  var MIN_K = 1, MAX_K = 8, k = 6;
+  var TILE = 27;                                     // wanted rhomb side in px; the subdivision step follows from it
+  var k = 6;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Where the pieces' tiles sit (fractions of width and height), oldest piece first
@@ -29,7 +27,7 @@
 
   var W = 0, H = 0, DPR = 1, cell = 30, cols = 0, rows = 0;
   var rhombs = [], grid = [], edges = null, links = [], hover = -1;
-  var waves = [], waveNo = 0, ghost = null, ghostT = 0;
+  var waves = [], waveNo = 0;
   var raf = 0, lastT = 0, lastP = null;
 
   // ---------- geometry: Robinson triangles ----------
@@ -82,11 +80,11 @@
       r.ap.push(t[1]);
     }
 
-    var S = Math.hypot(W, H) / 2 / Math.cos(Math.PI / 10) * 1.03;
+    var S = scaleFor(W, H);
     var cx = W / 2, cy = H / 2, cs = 0, sn = -1;  // rotate by -90°: star pointing up
     function tp(p) { return [cx + (p[0] * cs - p[1] * sn) * S, cy + (p[0] * sn + p[1] * cs) * S]; }
 
-    var n = [0, 0], out = [], rand = rng(3);
+    var out = [], rand = rng(3);
     cell = Math.max(16, S / Math.pow(PHI, k));
     cols = Math.ceil(W / cell) + 1; rows = Math.ceil(H / cell) + 1;
     grid = new Array(cols * rows);
@@ -94,7 +92,6 @@
 
     for (var j = 0; j < list.length; j++) {
       var rh = list[j];
-      if (rh.ap.length === 2) n[rh.type]++;
       var src = [rh.b, rh.ap[0], rh.c];
       if (rh.ap[1]) src.push(rh.ap[1]);
       var pts = src.map(tp);
@@ -132,14 +129,8 @@
     }
     rhombs = out;
     assignLinks();
-
-    elK.textContent = k;
-    elN1.textContent = n[1];
-    elN0.textContent = n[0];
-    elR.textContent = n[0] ? (n[1] / n[0]).toFixed(6) : '–';
-    btns[0].disabled = k <= MIN_K;
-    btns[1].disabled = k >= MAX_K;
   }
+  function scaleFor(w, h) { return Math.hypot(w, h) / 2 / Math.cos(Math.PI / 10) * 1.03; }
 
   // ---------- tiles that link to pieces ----------
   function spot(i, item) {
@@ -267,18 +258,6 @@
       ctx.arc(lr.cx, lr.cy, Math.max(2.5, cell * 0.12), 0, Math.PI * 2);
       ctx.fill();
     }
-
-    // after a step change the previous outlines slowly fade away
-    if (ghost) {
-      var ga = 1 - (now - ghostT) / 1100;
-      if (ga <= 0) ghost = null;
-      else {
-        ctx.strokeStyle = 'rgba(43,43,43,' + (ga * 0.55).toFixed(3) + ')';
-        ctx.lineWidth = 1.4;
-        ctx.stroke(ghost);
-        active = true;
-      }
-    }
     if (active) kick(); else lastT = 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -305,16 +284,6 @@
     waves.push({ x: p[0], y: p[1], t: performance.now(), r: 0, which: waveNo++ % 2 === 0 ? 1 : 0 });
     kick();
   });
-  for (var b = 0; b < btns.length; b++) {
-    btns[b].addEventListener('click', function () {
-      var nk = Math.max(MIN_K, Math.min(MAX_K, k + Number(this.getAttribute('data-d'))));
-      if (nk === k) return;
-      if (!reduce) { ghost = edges; ghostT = performance.now(); }
-      k = nk;
-      build();
-      kick();
-    });
-  }
 
   function resize() {
     var nw = stage.clientWidth, nh = stage.clientHeight;
@@ -323,7 +292,8 @@
     DPR = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * DPR);
     cv.height = Math.round(H * DPR);
-    ghost = null;
+    // a bigger stage gets one more subdivision step, so the rhombs keep about the same size
+    k = Math.max(5, Math.min(8, Math.round(Math.log(scaleFor(W, H) / TILE) / Math.log(PHI))));
     build();
     kick();
   }
