@@ -49,7 +49,6 @@ education:
   - years: "2026–present"
     degree: "Master's programme in Cognitive Science"
     school: "MISH – Interfaculty Individual Studies in the Humanities, Jagiellonian University, Kraków"
-    note: "Tutor: <a href='https://socjologia.uj.edu.pl/en_GB/maciej-koniewski'>Dr Maciej Koniewski</a>; social data analysis. Thesis (in progress) on numerical memory within Fuzzy-Trace Theory."
 
   - years: "2023–2026"
     degree: "BA in Cognitive Science"
@@ -130,11 +129,29 @@ talks_coauthor:
     venue: "9th Annual Conference of the Mathematical Cognition and Learning Society, Padua, Italy"
     authors: "Obidziński, M., Bażela, N., <b>Szafron, K.</b>, & Hohol, M."
 
+# "points" become a bulleted list under the note
 employment:
-  - date: "01/2023–2026"
+  - date: "2023–2026"
     role: "Self-employed"
-    title: "Mathematics tutor"
-    note: "Taught mathematics to children and older students at all levels, including preparation for the extended-level <i>matura</i> (Polish secondary-school leaving exam)."
+    title: "Mathematics Tutor"
+    note: "Taught children and older students at all levels, including preparation for the extended-level <i>matura</i> (Polish secondary-school leaving exam)."
+
+  - date: "05–10/2023"
+    title: "Deputy Manager"
+    where: "Relaks Apartamenty, Kraków"
+    note: "Full-time position in an apartment-rental business."
+    points:
+      - "Coordinated the day-to-day logistics of the housekeeping and kitchen staff."
+      - "Handled bookings and welcomed guests from many different countries."
+
+  - date: "05–10/2022"
+    title: "Junior Officer for Environmental Affairs"
+    where: "Bieruń County Office, Poland"
+    note: "Full-time position in local government (<i>Starostwo Powiatowe w Bieruniu</i>)."
+    points:
+      - "Processed applications from residents and issued official certificates, including for land plots."
+      - "Organised and completed an extensive archive of records on the county’s geology and land."
+      - "Maintained official registers, including the register of exotic animals."
 
 scholarships:
   - date: "2025/26"

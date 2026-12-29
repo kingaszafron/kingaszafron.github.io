@@ -1,6 +1,12 @@
 ---
 layout: page
 ---
+{% comment %}
+  Every section is a <details> element: click its title to fold or unfold it.
+  Sections with "open" start unfolded. Lists with data-limit show that many
+  entries plus a "Show more" button (assets/js/portfolio.js); without
+  JavaScript everything is simply shown.
+{% endcomment %}
 {% assign cv = site.data.cv %}
 {% assign n_talks = cv.talks_first_author.size | plus: cv.talks_coauthor.size %}
 <div id="portfolio" class="band-page">
@@ -10,172 +16,187 @@ layout: page
   <!-- Research profile -->
   <p class="lead">{{ cv.research_profile }}</p>
 
-  <!-- Jump links to each group -->
-  <ul class="jump">
-    <li><a class="btn-round" href="#projects">Research projects <span class="count">{{ cv.projects.size }}</span></a></li>
-    <li><a class="btn-round" href="#publications">Publications <span class="count">{{ cv.publications.size }}</span></a></li>
-    <li><a class="btn-round" href="#presentations">Conference presentations <span class="count">{{ n_talks }}</span></a></li>
-    <li><a class="btn-round" href="#education">Education</a></li>
-    <li><a class="btn-round" href="#employment">Employment</a></li>
-    <li><a class="btn-round" href="#scholarships">Scholarships <span class="count">{{ cv.scholarships.size }}</span></a></li>
-    <li><a class="btn-round" href="#service">Academic service <span class="count">{{ cv.service.size }}</span></a></li>
-    <li><a class="btn-round" href="#volunteering">Volunteering <span class="count">{{ cv.volunteering.size }}</span></a></li>
-    <li><a class="btn-round" href="#skills">Skills</a></li>
-  </ul>
+  <div class="groups">
 
   <!-- Research projects -->
-  <section class="group" id="projects">
-    <p class="section-title">Research projects</p>
-    <p class="intro">
-      Since {{ cv.lab.years | split: "–" | first }} I have been a research assistant at the
-      <a href="{{ cv.lab.url }}">{{ cv.lab.name }}</a>, Jagiellonian University
-      (lab leads: {{ cv.lab.leads }}), where I work on these funded projects:
-    </p>
-    <div class="entries">
-      {% for p in cv.projects %}
-      <div class="entry">
-        <p class="meta">{{ p.years }} · {{ p.role }}</p>
-        <p class="title">{{ p.title }}</p>
-        {% if p.subtitle %}<p class="translation">{{ p.subtitle }}</p>{% endif %}
-        <p class="detail">{{ p.description }}</p>
-        <p class="small">{{ p.funding }}</p>
+  <details class="group" id="projects" open>
+    <summary><h2 class="section-title">Research projects</h2><span class="count">{{ cv.projects.size }}</span></summary>
+    <div class="group-body">
+      <p class="intro">
+        Since {{ cv.lab.years | split: "–" | first }} I have been a research assistant at the
+        <a href="{{ cv.lab.url }}">{{ cv.lab.name }}</a>, Jagiellonian University
+        (lab leads: {{ cv.lab.leads }}), where I work on these funded projects:
+      </p>
+      <div class="entries" data-limit="3">
+        {% for p in cv.projects %}
+        <div class="entry">
+          <p class="meta">{{ p.years }} · {{ p.role }}</p>
+          <p class="title">{{ p.title }}</p>
+          {% if p.subtitle %}<p class="translation">{{ p.subtitle }}</p>{% endif %}
+          <p class="detail">{{ p.description }}</p>
+          <p class="small">{{ p.funding }}</p>
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
-  </section>
+  </details>
 
   <!-- Publications -->
-  <section class="group" id="publications">
-    <p class="section-title">Publications</p>
-    <div class="entries">
-      {% for p in cv.publications %}
-      <div class="entry">
-        <p class="meta">{{ p.date }}</p>
-        <p class="title">{{ p.title }}</p>
-        <p class="detail">{{ p.authors }} {{ p.venue }}</p>
-        {% if p.link %}<p class="small"><a href="{{ p.link }}">{{ p.link_label | default: p.link }}</a></p>{% endif %}
+  <details class="group" id="publications" open>
+    <summary><h2 class="section-title">Publications</h2><span class="count">{{ cv.publications.size }}</span></summary>
+    <div class="group-body">
+      <div class="entries" data-limit="3">
+        {% for p in cv.publications %}
+        <div class="entry">
+          <p class="meta">{{ p.date }}</p>
+          <p class="title">{{ p.title }}</p>
+          <p class="detail">{{ p.authors }} {{ p.venue }}</p>
+          {% if p.link %}<p class="small"><a href="{{ p.link }}">{{ p.link_label | default: p.link }}</a></p>{% endif %}
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
-  </section>
+  </details>
 
   <!-- Conference presentations -->
-  <section class="group" id="presentations">
-    <p class="section-title">Conference presentations</p>
-    <p class="subgroup-title">As first author</p>
-    <div class="entries">
-      {% for t in cv.talks_first_author %}
-      <div class="entry">
-        <p class="meta">{{ t.date }} · {{ t.type }}</p>
-        <p class="title">{{ t.title }}</p>
-        {% if t.translation %}<p class="translation">{{ t.translation }}</p>{% endif %}
-        <p class="detail">{{ t.venue }}</p>
-        {% if t.authors %}<p class="small">{{ t.authors }}</p>{% endif %}
+  <details class="group" id="presentations" open>
+    <summary><h2 class="section-title">Conference presentations</h2><span class="count">{{ n_talks }}</span></summary>
+    <div class="group-body">
+      <p class="subgroup-title">As first author</p>
+      <div class="entries" data-limit="3">
+        {% for t in cv.talks_first_author %}
+        <div class="entry">
+          <p class="meta">{{ t.date }} · {{ t.type }}</p>
+          <p class="title">{{ t.title }}</p>
+          {% if t.translation %}<p class="translation">{{ t.translation }}</p>{% endif %}
+          <p class="detail">{{ t.venue }}</p>
+          {% if t.authors %}<p class="small">{{ t.authors }}</p>{% endif %}
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
-    </div>
-    <p class="subgroup-title">As co-author</p>
-    <div class="entries">
-      {% for t in cv.talks_coauthor %}
-      <div class="entry">
-        <p class="meta">{{ t.date }} · {{ t.type }}</p>
-        <p class="title">{{ t.title }}</p>
-        {% if t.translation %}<p class="translation">{{ t.translation }}</p>{% endif %}
-        <p class="detail">{{ t.venue }}</p>
-        {% if t.authors %}<p class="small">{{ t.authors }}</p>{% endif %}
+      <p class="subgroup-title">As co-author</p>
+      <div class="entries" data-limit="3">
+        {% for t in cv.talks_coauthor %}
+        <div class="entry">
+          <p class="meta">{{ t.date }} · {{ t.type }}</p>
+          <p class="title">{{ t.title }}</p>
+          {% if t.translation %}<p class="translation">{{ t.translation }}</p>{% endif %}
+          <p class="detail">{{ t.venue }}</p>
+          {% if t.authors %}<p class="small">{{ t.authors }}</p>{% endif %}
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
-  </section>
+  </details>
 
   <!-- Education -->
-  <section class="group" id="education">
-    <p class="section-title">Education</p>
-    <ul class="timeline">
-      {% for e in cv.education %}
-      <li>
-        <p class="date">{{ e.years }}</p>
-        <p class="what">{{ e.degree }}</p>
-        <p class="where">{{ e.school }}</p>
-        {% if e.note %}<p class="note">{{ e.note }}</p>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-
-  <!-- Employment -->
-  <section class="group" id="employment">
-    <p class="section-title">Employment</p>
-    <div class="entries">
-      {% for e in cv.employment %}
-      <div class="entry">
-        <p class="meta">{{ e.date }}{% if e.role %} · {{ e.role }}{% endif %}</p>
-        <p class="title">{{ e.title }}</p>
-        {% if e.where %}<p class="translation">{{ e.where }}</p>{% endif %}
-        {% if e.note %}<p class="detail">{{ e.note }}</p>{% endif %}
-      </div>
-      {% endfor %}
+  <details class="group" id="education">
+    <summary><h2 class="section-title">Education</h2><span class="count">{{ cv.education.size }}</span></summary>
+    <div class="group-body">
+      <ul class="timeline">
+        {% for e in cv.education %}
+        <li>
+          <p class="date">{{ e.years }}</p>
+          <p class="what">{{ e.degree }}</p>
+          <p class="where">{{ e.school }}</p>
+          {% if e.note %}<p class="note">{{ e.note }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
     </div>
-  </section>
+  </details>
 
   <!-- Scholarships -->
-  <section class="group" id="scholarships">
-    <p class="section-title">Scholarships</p>
-    <div class="entries">
-      {% for s in cv.scholarships %}
-      <div class="entry">
-        <p class="meta">{{ s.date }}</p>
-        <p class="title">{{ s.title }}</p>
-        {% if s.note %}<p class="detail">{{ s.note }}</p>{% endif %}
+  <details class="group" id="scholarships">
+    <summary><h2 class="section-title">Scholarships</h2><span class="count">{{ cv.scholarships.size }}</span></summary>
+    <div class="group-body">
+      <div class="entries" data-limit="3">
+        {% for s in cv.scholarships %}
+        <div class="entry">
+          <p class="meta">{{ s.date }}</p>
+          <p class="title">{{ s.title }}</p>
+          {% if s.note %}<p class="detail">{{ s.note }}</p>{% endif %}
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
-  </section>
+  </details>
 
   <!-- Academic service and organisation -->
-  <section class="group" id="service">
-    <p class="section-title">Academic service &amp; organisation</p>
-    <div class="entries">
-      {% for s in cv.service %}
-      <div class="entry">
-        <p class="meta">{{ s.date }} · {{ s.role }}</p>
-        <p class="title">{% if s.url %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</p>
-        {% if s.where %}<p class="translation">{{ s.where }}</p>{% endif %}
-        {% if s.note %}<p class="detail">{{ s.note }}</p>{% endif %}
-        {% if s.link %}<p class="small"><a href="{{ s.link }}">{{ s.link_label | default: s.link }}</a></p>{% endif %}
+  <details class="group" id="service">
+    <summary><h2 class="section-title">Academic service &amp; organisation</h2><span class="count">{{ cv.service.size }}</span></summary>
+    <div class="group-body">
+      <div class="entries" data-limit="3">
+        {% for s in cv.service %}
+        <div class="entry">
+          <p class="meta">{{ s.date }} · {{ s.role }}</p>
+          <p class="title">{% if s.url %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</p>
+          {% if s.where %}<p class="translation">{{ s.where }}</p>{% endif %}
+          {% if s.note %}<p class="detail">{{ s.note }}</p>{% endif %}
+          {% if s.link %}<p class="small"><a href="{{ s.link }}">{{ s.link_label | default: s.link }}</a></p>{% endif %}
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
-  </section>
+  </details>
+
+  <!-- Employment -->
+  <details class="group" id="employment">
+    <summary><h2 class="section-title">Employment</h2><span class="count">{{ cv.employment.size }}</span></summary>
+    <div class="group-body">
+      <div class="entries" data-limit="3">
+        {% for e in cv.employment %}
+        <div class="entry">
+          <p class="meta">{{ e.date }}{% if e.role %} · {{ e.role }}{% endif %}</p>
+          <p class="title">{{ e.title }}</p>
+          {% if e.where %}<p class="translation">{{ e.where }}</p>{% endif %}
+          {% if e.note %}<p class="detail">{{ e.note }}</p>{% endif %}
+          {% if e.points %}
+          <ul class="points">
+            {% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </details>
 
   <!-- Volunteering -->
-  <section class="group" id="volunteering">
-    <p class="section-title">Volunteering</p>
-    <div class="entries">
-      {% for v in cv.volunteering %}
-      <div class="entry">
-        <p class="meta">{{ v.date }} · {{ v.role }}</p>
-        <p class="title">{% if v.url %}<a href="{{ v.url }}">{{ v.title }}</a>{% else %}{{ v.title }}{% endif %}</p>
-        {% if v.where %}<p class="translation">{{ v.where }}</p>{% endif %}
-        {% if v.note %}<p class="detail">{{ v.note }}</p>{% endif %}
-        {% if v.link %}<p class="small"><a href="{{ v.link }}">{{ v.link_label | default: v.link }}</a></p>{% endif %}
+  <details class="group" id="volunteering">
+    <summary><h2 class="section-title">Volunteering</h2><span class="count">{{ cv.volunteering.size }}</span></summary>
+    <div class="group-body">
+      <div class="entries" data-limit="3">
+        {% for v in cv.volunteering %}
+        <div class="entry">
+          <p class="meta">{{ v.date }} · {{ v.role }}</p>
+          <p class="title">{% if v.url %}<a href="{{ v.url }}">{{ v.title }}</a>{% else %}{{ v.title }}{% endif %}</p>
+          {% if v.where %}<p class="translation">{{ v.where }}</p>{% endif %}
+          {% if v.note %}<p class="detail">{{ v.note }}</p>{% endif %}
+          {% if v.link %}<p class="small"><a href="{{ v.link }}">{{ v.link_label | default: v.link }}</a></p>{% endif %}
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
-  </section>
+  </details>
 
   <!-- Skills -->
-  <section class="group" id="skills">
-    <p class="section-title">Skills</p>
-    <ul class="skill-rows">
-      {% for s in cv.skills %}
-      <li>
-        <p class="label">{{ s.label }}</p>
-        <p class="value">{{ s.value }}</p>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
+  <details class="group" id="skills">
+    <summary><h2 class="section-title">Skills</h2></summary>
+    <div class="group-body">
+      <ul class="skill-rows">
+        {% for s in cv.skills %}
+        <li>
+          <p class="label">{{ s.label }}</p>
+          <p class="value">{{ s.value }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </details>
+
+  </div>
 </div>
 
 {% include footer.html %}
+<script src="{{ '/assets/js/portfolio.js' | relative_url }}" defer></script>
